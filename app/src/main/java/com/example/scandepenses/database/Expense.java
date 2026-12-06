@@ -1,4 +1,4 @@
-package com.scandepenses.app.database;
+package com.example.scandepenses.database;
 
 public class Expense {
 

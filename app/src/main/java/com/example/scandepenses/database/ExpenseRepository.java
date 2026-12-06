@@ -1,4 +1,4 @@
-package com.scandepenses.app.database;
+package com.example.scandepenses.database;
 
 import android.content.ContentValues;
 import android.content.Context;
@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-import static com.scandepenses.app.database.DatabaseHelper.*;
+import static com.example.scandepenses.database.DatabaseHelper.*;
 
 /**
  * Accès aux données : CRUD, recherche, filtres et calculs pour

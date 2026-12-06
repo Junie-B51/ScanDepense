@@ -1,4 +1,4 @@
-package com.example.scandepense.receiptprocessing;
+package com.example.scandepenses.receipt;
 
 import java.util.ArrayList;
 import java.util.List;

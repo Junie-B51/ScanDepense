@@ -1,4 +1,4 @@
-package com.scandepenses.app.database;
+package com.example.scandepenses.database;
 
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
