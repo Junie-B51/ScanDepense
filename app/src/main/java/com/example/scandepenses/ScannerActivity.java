@@ -24,15 +24,12 @@ public class ScannerActivity extends AppCompatActivity {
     private PreviewView viewFinder;
     private CameraManager cameraManager;
 
-    // 1. Ce "Launcher" sert à ouvrir la galerie de fichiers (Images ET PDF)
     private final ActivityResultLauncher<String> filePickerLauncher = registerForActivityResult(
             new ActivityResultContracts.GetContent(),
             uri -> {
                 if (uri != null) {
-                    // L'utilisateur a choisi un fichier (PDF ou Image)
-                    // On lance l'écran d'analyse avec ce fichier
                     Intent intent = new Intent(ScannerActivity.this, OcrActivity.class);
-                    intent.setData(uri); // On passe le fichier à l'écran suivant
+                    intent.setData(uri);
                     startActivity(intent);
                 }
             }
@@ -47,27 +44,24 @@ public class ScannerActivity extends AppCompatActivity {
         ImageView btnBack = findViewById(R.id.btnBack);
         ImageView btnCapture = findViewById(R.id.btnCapture);
         ImageView btnGallery = findViewById(R.id.btnGallery);
-        ImageView btnFlash = findViewById(R.id.btnFlash); // On récupère le bouton flash
+        ImageView btnFlash = findViewById(R.id.btnFlash);
 
         cameraManager = new CameraManager();
 
-        // Bouton Retour
         btnBack.setOnClickListener(v -> finish());
 
-        // BOUTON FLASH (Nouveau)
+        // CORRECTION ICI : On appelle toggleFlash() sans paramètre
         btnFlash.setOnClickListener(v -> {
-            cameraManager.toggleFlash(btnFlash);
+            cameraManager.toggleFlash();
         });
 
-        // BOUTON CAPTURE
         btnCapture.setOnClickListener(v -> {
             Toast.makeText(this, "Capture en cours...", Toast.LENGTH_SHORT).show();
             cameraManager.takePhoto(this, new CameraManager.OnPhotoTakenListener() {
                 @Override
                 public void onSuccess(File photoFile) {
-                    // La photo est prise. On lance l'écran d'analyse !
                     Intent intent = new Intent(ScannerActivity.this, OcrActivity.class);
-                    intent.setData(Uri.fromFile(photoFile)); // On passe la photo
+                    intent.setData(Uri.fromFile(photoFile));
                     startActivity(intent);
                 }
 
@@ -78,13 +72,10 @@ public class ScannerActivity extends AppCompatActivity {
             });
         });
 
-        // BOUTON GALERIE (PDF & Images)
         btnGallery.setOnClickListener(v -> {
-            // On ouvre l'explorateur de fichiers. "*/*" permet de choisir PDF ou Image.
             filePickerLauncher.launch("*/*");
         });
 
-        // Permissions
         if (allPermissionsGranted()) {
             cameraManager.startCamera(this, this, viewFinder);
         } else {
