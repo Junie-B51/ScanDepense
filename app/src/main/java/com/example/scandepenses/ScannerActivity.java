@@ -14,6 +14,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.camera.view.PreviewView;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+
+import com.example.scandepenses.scanner.CameraManager;
+
 import java.io.File;
 
 public class ScannerActivity extends AppCompatActivity {

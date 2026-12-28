@@ -1,4 +1,4 @@
-package com.example.scandepenses;
+package com.example.scandepenses.scanner;
 
 import android.content.Context;
 import android.os.Environment;
