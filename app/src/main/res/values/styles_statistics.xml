@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Style des trois onglets Jour / Semaine / Mois de l'écran Statistiques. -->
+<resources>
+    <style name="StatsTab">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_stats_tab</item>
+        <item name="android:textColor">@color/stats_tab_text</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+</resources>

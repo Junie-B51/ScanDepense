@@ -34,13 +34,13 @@ android {
 
 dependencies {
     // CameraX
-    val cameraxVersion = "1.3.0"
+    val cameraxVersion = "1.4.2"
     implementation("androidx.camera:camera-core:$cameraxVersion")
     implementation("androidx.camera:camera-camera2:$cameraxVersion")
     implementation("androidx.camera:camera-lifecycle:$cameraxVersion")
     implementation("androidx.camera:camera-view:$cameraxVersion")
     // Google ML Kit
-    implementation("com.google.mlkit:text-recognition:16.0.0")
+    implementation("com.google.mlkit:text-recognition:16.0.1")
 
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)

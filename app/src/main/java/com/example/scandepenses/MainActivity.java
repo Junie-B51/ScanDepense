@@ -1,5 +1,10 @@
 package com.example.scandepenses;
 
+import android.view.View;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ImageButton;
@@ -8,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.scandepenses.statistics.StatisticsActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
@@ -36,6 +42,14 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         initViews();
+        View topBar = findViewById(R.id.topBar);
+        final int basePaddingTop = topBar.getPaddingTop();
+        ViewCompat.setOnApplyWindowInsetsListener(topBar, (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(v.getPaddingLeft(), basePaddingTop + bars.top,
+                    v.getPaddingRight(), v.getPaddingBottom());
+            return insets;
+        });
         setupListeners();
         loadDashboardData();
     }
@@ -43,6 +57,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        bottomNav.setSelectedItemId(R.id.nav_home);
         // Rafraîchit le total et la dernière dépense après un scan ou ajout
         loadDashboardData();
     }
@@ -64,7 +79,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void setupListeners() {
         btnScanReceipt.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, ScanActivity.class);
+            Intent intent = new Intent(MainActivity.this, ScannerActivity.class);
             startActivity(intent);
         });
 
@@ -103,8 +118,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void openStatsScreen() {
-        Toast.makeText(this, "Ouverture des Statistiques", Toast.LENGTH_SHORT).show();
-        // Exemple : startActivity(new Intent(this, StatsActivity.class));
+        startActivity(new Intent(this, StatisticsActivity.class));
     }
 
     private void loadDashboardData() {
