@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Couleurs par défaut du projet, conservées -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Palette de la maquette ScanDepense -->
+    <color name="vert_fonce">#00695C</color>
+    <color name="vert_principal">#009444</color>
+    <color name="vert_clair">#E3F2E7</color>
+    <color name="vert_icone_fond">#E8F5EC</color>
+    <color name="blanc">#FFFFFF</color>
+    <color name="noir_texte">#1A1A1A</color>
+    <color name="gris_texte">#757575</color>
+    <color name="gris_bordure">#E0E0E0</color>
+    <color name="gris_fond">#F5F5F5</color>
+    <color name="orange_alerte_fond">#FFF3E0</color>
+    <color name="orange_alerte_texte">#E65100</color>
+    <color name="rouge_supprimer">#D32F2F</color>
 </resources>
