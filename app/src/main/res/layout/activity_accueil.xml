@@ -21,5 +21,31 @@
         android:text="Suivez vos dépenses au quotidien"
         android:textColor="@color/gris_texte"
         android:textSize="14sp" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_carte_menthe"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Total ce mois"
+            android:textColor="@color/vert_fonce"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tv_total_mois"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="0 FCFA"
+            android:textColor="@color/vert_fonce"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
 
 </LinearLayout>
