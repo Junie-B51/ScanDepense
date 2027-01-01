@@ -47,5 +47,16 @@
             android:textStyle="bold" />
 
     </LinearLayout>
+    <Button
+        android:id="@+id/btn_scanner"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_btn_principal"
+        android:text="Scanner un reçu"
+        android:textAllCaps="false"
+        android:textColor="@color/blanc"
+        android:textSize="16sp"
+        android:textStyle="bold" />
 
 </LinearLayout>
